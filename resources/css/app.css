@@ -1,0 +1,202 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+/*@custom-variant dark (&:is(.dark *));*/
+
+:root {
+    /* Deep Indigo Monotone Palette */
+    --indigo-950: #0f172a;
+    --indigo-900: #1e1b4b;
+    --indigo-800: #312e81;
+    --indigo-700: #3730a3;
+    --indigo-600: #4f46e5;
+
+    /* Glass System Variables */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-bg-strong: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --glass-blur: 24px;
+    --glass-blur-heavy: 40px;
+
+    /* Gradient Background Animation */
+    --gradient-1: #1e1b4b;
+    --gradient-2: #312e81;
+    --gradient-3: #0f172a;
+}
+
+@theme inline {
+    --color-indigo-950: var(--indigo-950);
+    --color-indigo-900: var(--indigo-900);
+    --color-indigo-800: var(--indigo-800);
+    --color-indigo-700: var(--indigo-700);
+    --color-indigo-600: var(--indigo-600);
+
+    --font-mono: 'Space Mono', monospace;
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'SN Pro', sans-serif;
+}
+
+/* Animated Gradient Mesh Background */
+@keyframes gradientShift {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes gradientRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--indigo-950);
+    color: #ffffff;
+    font-family: "Playfair Display", serif;
+    overflow-x: hidden;
+    position: relative;
+    scroll-behavior: smooth;
+}
+
+/* Gradient Background Layer */
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background:
+        radial-gradient(circle at 20% 50%, var(--gradient-1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, var(--gradient-2) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, var(--gradient-3) 0%, transparent 50%);
+    background-size: 200% 200%;
+    animation: gradientShift 20s ease infinite, gradientRotate 60s linear infinite;
+    z-index: -1;
+    opacity: 0.6;
+    filter: blur(80px);
+}
+
+/* Glassmorphism Utility Classes */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow:
+        0 8px 32px 0 rgba(0, 0, 0, 0.37),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-card-strong {
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(var(--glass-blur-heavy));
+    -webkit-backdrop-filter: blur(var(--glass-blur-heavy));
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow:
+        0 8px 32px 0 rgba(0, 0, 0, 0.37),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+}
+
+.glass-nav {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 100px;
+    box-shadow:
+        0 4px 24px 0 rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Typography Classes */
+.text-serif {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.text-mono {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+}
+
+/* Noise Texture Overlay */
+.noise-overlay {
+    position: relative;
+    overflow: hidden;
+}
+
+.noise-overlay::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Text Reveal Animation Setup */
+@keyframes charReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.char-reveal {
+    display: inline-block;
+    opacity: 0;
+    animation: charReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth Scrollbar */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+    pointer-events: none;
+}
